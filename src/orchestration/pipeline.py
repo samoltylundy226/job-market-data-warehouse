@@ -1,6 +1,7 @@
 """Pipeline orchestrator for the Job Market Data Warehouse."""
 
 from pathlib import Path
+import re
 from typing import Dict, Optional
 
 import duckdb
@@ -19,6 +20,26 @@ TRANSFORMATION_LAYERS = (
     "06_priority_mart",
     "07_validation",
 )
+
+
+def _connect_duckdb(db_str: str) -> duckdb.DuckDBPyConnection:
+    """Connect to local DuckDB or MotherDuck, creating the MotherDuck DB if needed."""
+    if not db_str.startswith("md:"):
+        return duckdb.connect(db_str)
+
+    raw_target, _, query = db_str[3:].partition("?")
+    db_name = raw_target.strip()
+    if not db_name:
+        return duckdb.connect(db_str)
+
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", db_name):
+        raise ValueError(f"Invalid MotherDuck database name: {db_name!r}")
+
+    root_uri = f"md:?{query}" if query else "md:"
+    conn = duckdb.connect(root_uri)
+    conn.execute(f'CREATE DATABASE IF NOT EXISTS "{db_name}"')
+    conn.execute(f'USE "{db_name}"')
+    return conn
 
 
 def run_pipeline(
@@ -44,7 +65,7 @@ def run_pipeline(
         "{{PRIORITY_MIN_DEMAND}}": str(min_demand),
     }
 
-    with duckdb.connect(str(target_db)) as conn:
+    with _connect_duckdb(db_str) as conn:
         ingest_raw_data(
             conn=conn,
             sql_raw_dir=cfg.sql_dir / "01_raw",

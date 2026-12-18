@@ -1,0 +1,9 @@
+services:
+  etl:
+    build: .
+    container_name: job-market-etl
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
