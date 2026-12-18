@@ -1,0 +1,6 @@
+company_id,name,link,link_google,thumbnail
+1,Acme Data Corp,https://acmedata.example.com,https://google.com/search?q=Acme+Data+Corp,
+2,CloudScale AI,https://cloudscale.example.com,https://google.com/search?q=CloudScale+AI,
+3,FinTech Analytics,https://fintech.example.com,https://google.com/search?q=FinTech+Analytics,
+4,RetailMetrics Inc,https://retailmetrics.example.com,https://google.com/search?q=RetailMetrics+Inc,
+5,HealthStream Data,https://healthstream.example.com,https://google.com/search?q=HealthStream+Data,
