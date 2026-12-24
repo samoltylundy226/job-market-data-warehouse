@@ -1,0 +1,72 @@
+table skills_mart_dim_date_month
+	lineageTag: 969acde3-381e-4bd2-8a9e-cc3178dafc7c
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 03ed47b6-925d-4de0-9078-07a246207645
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		variation Variation
+			isDefault
+			relationship: 14f3f12b-5ee2-4dc7-8202-1f1daefece5c
+			defaultHierarchy: LocalDateTable_22949605-6394-49ac-b360-da805326fae2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e1cafb3-2456-4b0f-9c0c-82968eedcbe0
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b347a8b-92f7-49ad-b9ae-85d1e3e8673b
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b276ce9-b4b1-4465-a2f3-48d4419210d3
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: 2f655274-badb-4c6d-aae3-1a66f3257c4c
+		summarizeBy: none
+		sourceColumn: quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter
+		dataType: string
+		lineageTag: 7b855435-7714-47a8-9cf3-ee6674752e10
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition skills_mart_dim_date_month = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Data Engineer Project\job-market-data-warehouse\data\powerbi\skills_mart_dim_date_month.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

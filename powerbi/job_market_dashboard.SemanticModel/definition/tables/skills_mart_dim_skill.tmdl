@@ -1,0 +1,38 @@
+table skills_mart_dim_skill
+	lineageTag: 634f813f-a0c6-41c8-85ad-ae893de149f1
+
+	column skill_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fed2796f-4699-4b0d-b131-dad1a496ac7c
+		summarizeBy: none
+		sourceColumn: skill_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column skills
+		dataType: string
+		lineageTag: c4c0d2a4-5ba6-4d27-a462-6dd35289aecc
+		summarizeBy: none
+		sourceColumn: skills
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: b21694cc-41ab-49ff-b072-40ca6cbb7d41
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition skills_mart_dim_skill = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Data Engineer Project\job-market-data-warehouse\data\powerbi\skills_mart_dim_skill.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

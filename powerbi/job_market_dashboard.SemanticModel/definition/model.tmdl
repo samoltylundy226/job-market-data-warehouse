@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Query1","skills_mart_dim_skill","skills_mart_dim_date_month","priority_mart_jobs_snapshot"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Query1
+ref table DateTableTemplate_1b02b94c-0381-4a8f-8b60-d4d537babad5
+ref table LocalDateTable_c356a566-68e1-4849-84c5-fd49e04c8652
+ref table skills_mart_dim_skill
+ref table skills_mart_dim_date_month
+ref table LocalDateTable_22949605-6394-49ac-b360-da805326fae2
+ref table priority_mart_jobs_snapshot
+ref table LocalDateTable_f19af868-6b1d-4057-9bde-dd23fde8fcd3
+ref table LocalDateTable_3305b0c9-d951-4541-949d-45bfe621a0aa
+
+ref cultureInfo en-US
+

@@ -6,4 +6,6 @@ __pycache__
 .pytest_cache
 data/*.duckdb
 data/*.duckdb.wal
+data/raw/
+data/powerbi/
 logs/*.log

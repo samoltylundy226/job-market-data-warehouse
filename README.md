@@ -1,60 +1,43 @@
 # Job Market Data Warehouse & ETL Pipeline
 
-A production-structured **Data Warehouse & ETL Pipeline** built with **DuckDB**, **SQL**, and **Python** (inspired by Luke Barousse's *SQL for Data Engineering — Project #2*).
-
-It ingests raw job posting CSVs, cleans and standardizes them in a staging layer, models them into a **Star Schema** data warehouse with idempotent upserts, and builds three analytical data marts (**Flat Table Mart**, **Skills Mart**, and **Priority Mart**) backed by automated validation checks and pytest tests.
-
----
+End-to-end SQL Data Warehouse & Data Marts ETL pipeline built with **DuckDB**, **MotherDuck**, **Docker**, and **Apache Airflow** (following Luke Barousse's *SQL for Data Engineering — Project #2*).
 
 ## Project Structure
 
 ```text
 job-market-data-warehouse/
-├── data/               # Sample CSV datasets & data documentation
-├── config/             # Environment config template & Settings loader
-├── sql/                # Layered SQL (01_raw -> 07_validation)
-├── src/                # Python ingestion, SQL runner, orchestration & monitoring
-├── tests/              # Pytest suite (ingestion, warehouse, marts, incremental)
-├── docs/               # Architecture, ERD, data dictionary & workflow docs
-├── powerbi/            # Power BI connection & mart usage notes
-├── logs/               # Pipeline execution logs
-├── build_dw_marts.sql  # DuckDB CLI SQL entrypoint
-├── run_pipeline.py     # Python CLI entrypoint
-└── requirements.txt    # Python dependencies
+├── 01_create_tables_dw.sql        # Star schema DDL (company_dim, skills_dim, job_postings_fact, skills_job_dim)
+├── 02_load_schema_dw.sql          # Extract & load CSVs from GCS (or local data/raw/)
+├── 03_create_flat_mart.sql        # flat_mart.job_postings (nested skills_and_types structs)
+├── 04_create_skills_mart.sql      # skills_mart (dim_skill, dim_date_month, fact_skill_demand_monthly)
+├── 05_create_priority_mart.sql    # priority_mart (priority_roles, priority_jobs_snapshot)
+├── 06_update_priority_mart.sql    # priority_mart incremental MERGE INTO update
+├── build_dw_marts.sql             # Master DuckDB CLI build script
+├── run_pipeline.py                # Python runner for Docker / MotherDuck
+├── airflow/dags/
+│   └── job_market_dw_dag.py       # Apache Airflow DAG (01 -> 06)
+├── data/raw/                      # Downloaded GCS CSVs (gitignored)
+├── Dockerfile                     # ETL container
+├── Dockerfile.airflow             # Apache Airflow container
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
 ```
 
----
+## How to Run
 
-## Quick Start
+### 1. Docker + MotherDuck (Recommended)
+Make sure `.env` has `DUCKDB_PATH=md:job_market_dw` and `MOTHERDUCK_TOKEN=...`, then run:
+```bash
+docker compose up --build --exit-code-from etl
+```
 
-1. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. Apache Airflow UI (`http://localhost:8080`)
+```bash
+docker compose --profile airflow up --build
+```
 
-2. **Configure environment (optional)**
-   Copy `config/config.example.env` to `.env` if you want to customize paths or thresholds.
-
-3. **Run the ETL pipeline**
-   ```bash
-   python run_pipeline.py
-   ```
-   Or override defaults via CLI flags:
-   ```bash
-   python run_pipeline.py --db-path data/job_market_dw.duckdb --data-dir data/sample --min-demand 2
-   ```
-
-4. **Run the test suite**
-   ```bash
-   pytest -v
-   ```
-
----
-
-## Data Marts Built
-
-| Mart | Table(s) | Purpose |
-|---|---|---|
-| **Flat Table Mart** | `flat_mart.job_postings_flat` | Denormalized wide table with nested `required_skills` struct arrays for zero-join BI queries. |
-| **Skills Demand Mart** | `skills_mart.dim_skills`, `skills_mart.dim_date_month`, `skills_mart.fact_skill_demand_monthly` | Monthly star schema with additive posting counts across remote, health insurance, and degree flags. |
-| **Priority Snapshot Mart** | `priority_mart.priority_roles`, `priority_mart.priority_jobs_snapshot` | Target role tracking via incremental `MERGE INTO` upserts, inserts, and deletes. |
+### 3. Local DuckDB CLI (Same as YouTube Video)
+```bash
+duckdb data/job_market_dw.duckdb -c ".read build_dw_marts.sql"
+```

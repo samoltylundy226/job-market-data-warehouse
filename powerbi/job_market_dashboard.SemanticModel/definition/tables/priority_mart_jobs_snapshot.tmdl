@@ -1,0 +1,93 @@
+table priority_mart_jobs_snapshot
+	lineageTag: 5ebbffe3-34f7-4da5-834d-bbdf076da57e
+
+	measure 'Priority Jobs' = COUNTROWS(priority_mart_jobs_snapshot)
+		formatString: #,##0
+		lineageTag: a1b2c3d4-2222-4000-8000-000000000001
+
+	measure 'Avg Priority Role Salary' = AVERAGE(priority_mart_jobs_snapshot[salary_year_avg])
+		formatString: \$#,##0;(\$#,##0);\$#,##0
+		lineageTag: a1b2c3d4-2222-4000-8000-000000000002
+
+	column job_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bc1951e5-4df2-4cd4-ba72-e5e8704a180f
+		summarizeBy: sum
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title_short
+		dataType: string
+		lineageTag: 9e0d803f-01ad-4f24-8f87-4092a961b895
+		summarizeBy: none
+		sourceColumn: job_title_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: ae798771-8608-4ce3-bb46-439d4a97cdee
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_posted_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4ab83da9-05c4-4043-922d-d468388e05cc
+		summarizeBy: none
+		sourceColumn: job_posted_date
+
+		variation Variation
+			isDefault
+			relationship: c244e916-334d-4c68-985d-cc212a0a9d0a
+			defaultHierarchy: LocalDateTable_f19af868-6b1d-4057-9bde-dd23fde8fcd3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_year_avg
+		dataType: double
+		lineageTag: d57038a2-602f-4eae-9b1a-cebfb6e6c4c9
+		summarizeBy: sum
+		sourceColumn: salary_year_avg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column priority_lvl
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a7cdbbf-5b1f-44e8-bb5b-79de877fc066
+		summarizeBy: sum
+		sourceColumn: priority_lvl
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b868ea3d-2951-4ba1-a113-5a5f864ce037
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: 73a86266-2a36-435b-a11d-c8beb78f8a18
+			defaultHierarchy: LocalDateTable_3305b0c9-d951-4541-949d-45bfe621a0aa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition priority_mart_jobs_snapshot = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Data Engineer Project\job-market-data-warehouse\data\powerbi\priority_mart_jobs_snapshot.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

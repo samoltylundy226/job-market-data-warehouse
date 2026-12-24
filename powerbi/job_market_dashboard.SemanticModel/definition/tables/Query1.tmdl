@@ -1,0 +1,94 @@
+table Query1
+	lineageTag: 3ee7b89e-c0f8-4c49-a63b-be836218e5ac
+
+	measure 'Total Skill Mentions' = SUM(Query1[postings_count])
+		formatString: #,##0
+		lineageTag: a1b2c3d4-1111-4000-8000-000000000001
+
+	measure 'Remote Mentions' = SUM(Query1[remote_postings_count])
+		formatString: #,##0
+		lineageTag: a1b2c3d4-1111-4000-8000-000000000002
+
+	measure 'Health Insurance Mentions' = SUM(Query1[health_insurance_postings_count])
+		formatString: #,##0
+		lineageTag: a1b2c3d4-1111-4000-8000-000000000003
+
+	column skill_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d0ab533b-245f-4133-a2d5-dbcabe8d53b6
+		summarizeBy: none
+		sourceColumn: skill_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 34e3ec09-cf81-4a3c-a419-112a57ba3972
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		variation Variation
+			isDefault
+			relationship: da1a3664-a8f2-4bdb-8730-5bc98d1c50b0
+			defaultHierarchy: LocalDateTable_c356a566-68e1-4849-84c5-fd49e04c8652.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column job_title_short
+		dataType: string
+		lineageTag: 150f8708-79ad-49f8-8214-5b178a3c3da2
+		summarizeBy: none
+		sourceColumn: job_title_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column postings_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f981b3af-4909-4307-a9de-68e4e62ab2cf
+		summarizeBy: sum
+		sourceColumn: postings_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column remote_postings_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 40b8826d-1c58-4732-a1b9-933a9eb1550e
+		summarizeBy: sum
+		sourceColumn: remote_postings_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_insurance_postings_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 03b6ddb8-0905-4eb1-8c0b-49973b7ef513
+		summarizeBy: sum
+		sourceColumn: health_insurance_postings_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_degree_mention_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 55e7e694-eacf-494a-b1de-7cf424b08dd5
+		summarizeBy: sum
+		sourceColumn: no_degree_mention_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Query1 = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Data Engineer Project\job-market-data-warehouse\data\powerbi\skills_mart_fact_skill_demand_monthly.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

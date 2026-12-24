@@ -14,10 +14,20 @@ env/
 data/*.duckdb
 data/*.duckdb.wal
 data/raw/
+data/powerbi/
 !data/sample/
 
-# Logs
+# Logs & Airflow runtime state
 logs/*.log
+airflow/logs/
+airflow/*.db
+airflow/*.cfg
+airflow/standalone_admin_password.txt
+airflow/simple_auth_manager_passwords.json.generated
+
+# Power BI local cache & user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
 
 # OS / IDE
 .DS_Store

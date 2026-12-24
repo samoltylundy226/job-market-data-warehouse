@@ -1,0 +1,28 @@
+relationship da1a3664-a8f2-4bdb-8730-5bc98d1c50b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Query1.month_start_date
+	toColumn: LocalDateTable_c356a566-68e1-4849-84c5-fd49e04c8652.Date
+
+relationship AutoDetected_0d570f80-9a8c-4e37-a73e-13c7b2a09b7e
+	fromColumn: Query1.skill_id
+	toColumn: skills_mart_dim_skill.skill_id
+
+relationship SkillsFact_To_DateMonth_8b4e3a12-9c2d-4f1a-8e6b-2f7a1c9d4e55
+	fromColumn: Query1.month_start_date
+	toColumn: skills_mart_dim_date_month.month_start_date
+
+relationship 14f3f12b-5ee2-4dc7-8202-1f1daefece5c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: skills_mart_dim_date_month.month_start_date
+	toColumn: LocalDateTable_22949605-6394-49ac-b360-da805326fae2.Date
+
+relationship c244e916-334d-4c68-985d-cc212a0a9d0a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: priority_mart_jobs_snapshot.job_posted_date
+	toColumn: LocalDateTable_f19af868-6b1d-4057-9bde-dd23fde8fcd3.Date
+
+relationship 73a86266-2a36-435b-a11d-c8beb78f8a18
+	joinOnDateBehavior: datePartOnly
+	fromColumn: priority_mart_jobs_snapshot.updated_at
+	toColumn: LocalDateTable_3305b0c9-d951-4541-949d-45bfe621a0aa.Date
+
